@@ -25,25 +25,7 @@
             "P5070541.webp"
         ]
     },
-    {
-        "id": "Kampa",
-        "datum": "26.září 2026",
-        "nazev": "Kampa",
-        "uvodni_fotka": "IMG_1397.jpeg.webp",
-        "vsechny_fotky": 
-        [
-            "IMG_1395.jpeg",
-            "IMG_1397.jpeg",
-            "IMG_1398.jpeg"
-        ],
-        "fotky_LQ":
-        [
-            "IMG_1395.jpeg.webp",
-            "IMG_1397.jpeg.webp",
-            "IMG_1398.jpeg.webp"            
-        ]       
-    },
-    {
+        {
         "id": "NFF",
         "datum": "5.9.2026",
         "nazev": "Národní Fronta Fest",
@@ -65,6 +47,24 @@
             "P9056237.JPG.webp",
             "P9056240.JPG.webp",
             "P9056259.JPG.webp"       
+        ]       
+    },
+    {
+        "id": "Kampa",
+        "datum": "26.září 2026",
+        "nazev": "Kampa",
+        "uvodni_fotka": "IMG_1397.jpeg.webp",
+        "vsechny_fotky": 
+        [
+            "IMG_1395.jpeg",
+            "IMG_1397.jpeg",
+            "IMG_1398.jpeg"
+        ],
+        "fotky_LQ":
+        [
+            "IMG_1395.jpeg.webp",
+            "IMG_1397.jpeg.webp",
+            "IMG_1398.jpeg.webp"            
         ]       
     }
 ]
