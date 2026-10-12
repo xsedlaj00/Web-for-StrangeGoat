@@ -431,6 +431,68 @@ body.stranka-koncerty {
     border-radius: 0.4rem; /* 4px */
 }
 
+.music-section {
+    padding: 4rem 2rem;
+    color: white;
+}
+
+.section-header h2 {
+    text-align: center;
+    margin-bottom: 3rem;
+    font-size: 2.5rem;
+    font-family: 'Courier Prime', monospace;
+}
+
+.song-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.song-card {
+    border-radius: 10px;
+    padding: 2rem;
+    transition: transform 0.3s ease;
+}
+
+.song-card:hover {
+    transform: translateY(-5px);
+}
+
+.song-title h3 {
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+    font-family: 'Courier Prime', monospace;
+}
+
+.audio-player audio {
+    width: 100%;
+    border-radius: 8px;
+    background-color: rgba(210, 26, 26, 0.731);
+    padding: 1rem;
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+    .song-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .song-card {
+        padding: 1.5rem;
+    }
+    
+    .song-title h3 {
+        font-size: 1.5rem;
+    }
+    
+    .audio-player audio {
+        padding: 0.75rem;
+    }
+}
+
 @media (hover: hover) {
     .tour-item:hover { background-color: rgba(255, 255, 255, 0.05); }
     #bocni-menu a:hover { background-color: #3d3846; }
@@ -550,6 +612,7 @@ body.stranka-koncerty {
     #back-tlacitko.schovano{
         opacity: 0;
     }
+
     .detail-fotka-kontejner {
         width: 100%;
         aspect-ratio: 5 / 3; /* Maintains the 5:3 ratio */

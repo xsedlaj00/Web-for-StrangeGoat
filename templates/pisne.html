@@ -1,12 +1,26 @@
 {% extends "base.html" %}
 
+
 {% block obsah %}
-    <h2>{{_('Naše hudba')}}</h2>
-    {% for pisen in pisnicky_do_html %}
-        <h3>{{ pisen.nazev }}</h3>
-        <audio controls controlsList="nodownload">
-            <source src="/static/{{ pisen.soubor }}" type="audio/mpeg">
-            {{_('Váš prohlížeč nepodporuje přehrávač zvuku.')}}
-        </audio>
-    {% endfor %}
+    <section class="music-section">
+        <div class="section-header">
+            <h2>{{_('Naše hudba')}}</h2>
+        </div>
+        
+        <div class="song-grid">
+            {% for pisen in pisnicky_do_html %}
+                <div class="song-card">
+                    <div class="song-title">
+                        <h3>{{ pisen.nazev }}</h3>
+                    </div>
+                    <div class="audio-player">
+                        <audio controls controlsList="nodownload">
+                            <source src="/static/{{ pisen.soubor }}" type="audio/mpeg">
+                            {{_('Váš prohlížeč nepodporuje přehrávač zvuku.')}}
+                        </audio>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
 {% endblock %}
