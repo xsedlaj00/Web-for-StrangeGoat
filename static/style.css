@@ -550,5 +550,23 @@ body.stranka-koncerty {
     #back-tlacitko.schovano{
         opacity: 0;
     }
+    .detail-fotka-kontejner {
+        width: 100%;
+        aspect-ratio: 5 / 3; /* Maintains the 5:3 ratio */
+        overflow: hidden;
+    }
 
+    .detail-fotka-kontejner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Ensures the image covers the container without distortion */
+    }
+
+    .album-detail-mrizka {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-fotka-kontejner {
+        aspect-ratio: 1 / 1; /* Square thumbnails on mobile */
+    }
 }
