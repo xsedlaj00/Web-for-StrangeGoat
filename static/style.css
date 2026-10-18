@@ -331,7 +331,7 @@ body.stranka-koncerty {
     width: 100%;
 }
 
-#spodni-obsah img {
+.Koza {
     position: absolute;
     top: -8rem; /* -80px */
     z-index: -1;
@@ -425,10 +425,26 @@ body.stranka-koncerty {
     margin: 3.2rem 4rem; /* Původní 2rem a 40px přepočteny s ohledem na dřívější formát -> teď 32px a 40px = 3.2rem 4rem */
     position: relative;
     left: 0;
-    padding-top: 0;
+    padding-top: 30px;
     padding: 2.4rem 3.2rem; /* 24px a 32px */
     text-align: center; 
     border-radius: 0.4rem; /* 4px */
+}
+
+/* 1. Nastavení obalu obrázku (vycentrování a mezery) */
+.US_img {
+    margin: 20px auto;
+    text-align: center;
+    /* Žádné scale, žádné position: inherit! */
+}
+
+/* 2. TADY JE TEN KLÍČ: Musíš omezit samotný obrázek uvnitř! */
+.US_img img {
+    max-width: 100%; /* Obrázek se poslušně zmenší podle šířky textového boxu */
+    height: auto;    /* Zachová správný poměr stran, aby nebyl zdeformovaný */
+    border-radius: 8px; /* Udělá hezké zakulacené rohy, ať to lépe zapadne do designu */
+    display: block;
+    margin: 0 auto;
 }
 
 .music-section {
@@ -558,7 +574,7 @@ body.stranka-koncerty {
         background-position: 0;
     }
 
-    #spodni-obsah img {
+    .Koza {
         position: absolute;
         top: -10rem; /* -100px */
         z-index: -1;

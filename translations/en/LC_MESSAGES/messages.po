@@ -68,13 +68,13 @@ msgstr "BIO"
 
 #: templates/index.html:40
 msgid ""
-"Jsme tvrďácká (občas i méně tvrďácká) Punk-rocková kapela složená z "
-"mladých respektovatelných gentlemanů. Hrajeme vlastní písničky a rádi si "
-"u vás zahrajeme!"
+"Jsme mladá grungeovo-punk-rocková kapela z Vysočiny. "
+"Hrajeme vlastní písničky s převážně anglickými texty a zaměřením na autenticitu. "
+"Rádi si u vás zahrajeme!"
 msgstr ""
-"We're a badass (and sometimes slightly less badass) punk rock band made up "
-"of young, respectable gentlemen on a mission. We play our own music and "
-"are eager to play for you!"
+"We're a a young grunge-punk-rock band from Vysočina region. "
+"We play our own music with mostly english lyrics aimed on authenticity. "
+"We are eager to play for you!"
 
 #: templates/koncerty.html:6
 msgid "VYSTOUPENÍ"
