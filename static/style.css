@@ -648,4 +648,15 @@ body.stranka-koncerty {
     .detail-fotka-kontejner {
         aspect-ratio: 1 / 1; /* Square thumbnails on mobile */
     }
+
+    .band-bio-box {
+    max-width: 90rem; /* 620px */
+    margin: 0.5rem 0.5rem; /* Původní 2rem a 40px přepočteny s ohledem na dřívější formát -> teď 32px a 40px = 3.2rem 4rem */
+    position: relative;
+    left: 0;
+    padding-top: 30px;
+    padding: 0.5rem 2rem; /* 24px a 32px */
+    text-align: center; 
+    border-radius: 0.4rem; /* 4px */
+}
 }
