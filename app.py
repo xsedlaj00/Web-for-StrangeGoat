@@ -47,13 +47,29 @@ def koncerty():
         seznamkoncertu = json.load(f)
 
     dnes = datetime.datetime.now().date()
+    
+    # Filter concerts based on date
     aktualni_koncerty = []
+    staré_koncerty = []
+    
     for koncert in seznamkoncertu:
         datum_koncertu=datetime.datetime.strptime(koncert['datum'],"%d.%m.%Y").date()
-        if datum_koncertu>=dnes :
+        if datum_koncertu >= dnes:
             aktualni_koncerty.append(koncert)
+        else:
+            staré_koncerty.append(koncert)
 
-    return render_template('koncerty.html', koncerty_do_html=aktualni_koncerty)
+    # Default to showing current concerts, but allow filtering via URL parameter
+    filter_type = request.args.get('filter', 'current')
+    
+    if filter_type == 'old':
+        koncerty_do_html = staré_koncerty
+        filter_label = _('Staré')
+    else:
+        koncerty_do_html = aktualni_koncerty
+        filter_label = _('Aktuální')
+
+    return render_template('koncerty.html', koncerty_do_html=koncerty_do_html, filter_label=filter_label)
 
 # Cesta 3: Hudba (hudba.html)
 @app.route('/hudba')

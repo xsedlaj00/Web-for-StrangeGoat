@@ -4,13 +4,21 @@
     <section id="koncerty">
         <div class="tour-header">
             <h2>{{_('VYSTOUPENÍ')}}</h2>
+            
+            <div class="concert-switch">
+                <label for="filter-koncerty">{{_('FILTROVAT:')}} {{ filter_label }}</label>
+                <select id="filter-koncerty" onchange="updateConcerts()">
+                    <option value="current">{{_('Aktuální')}}</option>
+                    <option value="old">{{_('Staré')}}</option>
+                </select>
+            </div>
         </div>
         
         <ul class="tour-list">
             {% for koncert in koncerty_do_html %}
                 {% if koncert is not none %}
                                     
-                    <li class="tour-item">
+                    <li class="tour-item" id="concert-{{ loop.index }}">
                         <div class="tour-date">{{ koncert.datum }}</div>
                         <div class="tour-venue">{{ koncert.misto }}</div>
                         
@@ -24,5 +32,25 @@
                 </li>
             {% endfor %}
         </ul>
+        
+        <div class="concert-actions">
+            <button id="expand-all" onclick="toggleExpandAll()">
+                {{_('Rozbalit všechny')}}
+            </button>
+        </div>
     </section>
+    
+    <script>
+        function updateConcerts() {
+            const filter = document.getElementById('filter-koncerty').value;
+            window.location.href = '/koncerty?filter=' + filter;
+        }
+        
+        function toggleExpandAll() {
+            const items = document.querySelectorAll('.tour-item');
+            items.forEach(item => {
+                item.classList.toggle('expanded');
+            });
+        }
+    </script>
 {% endblock %}

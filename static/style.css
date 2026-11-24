@@ -30,6 +30,7 @@ body.stranka-koncerty {
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-direction: column;
     margin-bottom: 4rem; /* 40px */
     max-width: 100rem;   /* 1000px */
     margin-left: auto;
@@ -50,6 +51,58 @@ body.stranka-koncerty {
     text-transform: uppercase;
     letter-spacing: 0.2rem; /* 2px */
     margin: 0;
+}
+
+.concert-switch {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.concert-switch select {
+    padding: 0.8rem 1.5rem;
+    font-size: 1.6rem;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-family: 'Courier Prime', monospace;
+}
+
+.concert-switch select:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.concert-switch select:focus {
+    outline: none;
+    border-color: rgba(220, 4, 213, 0.8);
+}
+
+.concert-actions {
+    text-align: center;
+    margin-top: 3rem;
+}
+
+.concert-actions button {
+    padding: 1rem 2rem;
+    font-size: 1.6rem;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-family: 'Courier Prime', monospace;
+    transition: background-color 0.2s ease;
+}
+
+.concert-actions button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.tour-item.expanded {
+    padding: 3rem 1.5rem;
 }
 
 /* --- SEZNAM KONCERTŮ --- */
