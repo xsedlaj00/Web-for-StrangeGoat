@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, session, redirect
-from flask_babel import Babel
+from flask_babel import Babel, _
 import datetime
 import json
 import os
