@@ -9,7 +9,7 @@
         </div>
         
         <ul class="news_place">
-            {% for new in novinky_do_html %}
+            {% for new in novinky_do_html | reverse %}
                 <li class="single_new">
                     <div class="new-date">{{ new.datum }}</div>
                     {% if session.get('jazyk') == 'en' %}
