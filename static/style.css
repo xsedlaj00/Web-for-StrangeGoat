@@ -64,13 +64,17 @@ body.stranka-koncerty {
     padding: 0.8rem 1.5rem;
     font-size: 1.6rem;
     background-color: rgba(255, 255, 255, 0.1);
-    color: #ffffff;
+    color: #000000;
     border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 0.5rem;
     cursor: pointer;
     font-family: 'Courier Prime', monospace;
 }
 
+.concert-switch label
+{
+    color: rgb(255, 255, 255);
+}
 .concert-switch select:hover {
     background-color: rgba(255, 255, 255, 0.2);
 }
@@ -83,7 +87,9 @@ body.stranka-koncerty {
 .concert-actions {
     text-align: center;
     margin-top: 3rem;
+    opacity: 1;
 }
+
 
 .concert-actions button {
     padding: 1rem 2rem;

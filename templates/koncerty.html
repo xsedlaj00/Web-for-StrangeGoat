@@ -6,10 +6,14 @@
             <h2>{{_('VYSTOUPENÍ')}}</h2>
             
             <div class="concert-switch">
-                <label for="filter-koncerty">{{_('FILTROVAT:')}} {{ filter_label }}</label>
-                <select id="filter-koncerty" onchange="updateConcerts()">
-                    <option value="current">{{_('Aktuální')}}</option>
-                    <option value="old">{{_('Staré')}}</option>
+                <label for="filter-koncerty">{{_('Zobrazit:')}} </label>
+                <select id="filter-koncerty" onchange="updateConcerts(this.value)">
+                    <option value="current" {% if request.args.get('filter') != 'old' %}selected{% endif %}>
+                        {{_('Aktuální')}}
+                    </option>
+                    <option value="old" {% if request.args.get('filter') == 'old' %}selected{% endif %}>
+                        {{_('Staré')}}
+                    </option>
                 </select>
             </div>
         </div>
@@ -33,16 +37,17 @@
             {% endfor %}
         </ul>
         
+        {% if koncerty_do_html %} 
         <div class="concert-actions">
             <button id="expand-all" onclick="toggleExpandAll()">
                 {{_('Rozbalit všechny')}}
             </button>
         </div>
+        {% endif %}
     </section>
     
     <script>
-        function updateConcerts() {
-            const filter = document.getElementById('filter-koncerty').value;
+        function updateConcerts(filter) {
             window.location.href = '/koncerty?filter=' + filter;
         }
         
