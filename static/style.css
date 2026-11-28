@@ -551,16 +551,25 @@ body.stranka-koncerty {
 
 #noviny {
     max-width: 93.75rem;
-    margin: 0 auto;
+    margin: 0 ;
+    margin-left: 5rem;
 }
 
 .news_place {
     width: 80%;
     height: auto;
+    padding-left: 2rem;
 }
 
-.single_new, .saying {
+.single_new {
     font-size: 1.2em;
+    margin-bottom: 1rem; 
+    padding-left: 1rem;
+}
+
+.saying {
+    margin-top: 0.5rem;
+    white-space: pre-line;
 }
 
 .concert_hidden {
