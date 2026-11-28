@@ -9,10 +9,10 @@
                 <label for="filter_koncerty">{{_('Zobrazit:')}} </label>
                 <select id="filter_koncerty" onchange="updateConcerts(this.value)">
                     <option value="current" {% if request.args.get('filter') != 'old' %}selected{% endif %}>
-                        {{_('Aktuální')}}
+                        {{_('Nadcházející')}}
                     </option>
                     <option value="old" {% if request.args.get('filter') == 'old' %}selected{% endif %}>
-                        {{_('Staré')}}
+                        {{_('Minulé')}}
                     </option>
                 </select>
             </div>
