@@ -5,6 +5,11 @@ html {
     font-size: 62.5%; /* 1rem = 10px */
 }
 
+html, body {
+    overflow-x: hidden;
+    width: 100%;
+}
+
 body {
     background-color: #052658ea;
     color: #e0e0e0;
@@ -381,13 +386,13 @@ body.stranka-koncerty {
 }
 
 #spodni-obsah {
-    margin-top: 100dvh; 
+    margin-top: 100svh; /* nemění se při schovávání lišty v Safari */
     position: relative;
-    z-index: 1; 
-    background-color: transparent; 
-    min-height: 130dvh;
-    padding-right: 0;
+    z-index: 1;
+    background-color: transparent;
+    min-height: 120svh;
     width: 100%;
+    padding-right: 0;
 }
 
 .Koza {
@@ -663,13 +668,11 @@ body.stranka-koncerty {
         background-position: 0;
     }
 
-    .Koza {
-        position: absolute;
-        top: -10rem; /* -100px */
-        z-index: -1;
-        left: 60%; 
-        transform: translateX(-50%); 
-        opacity: 0.25;
+.Koza {
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: 90vw;
+        height: auto;
     }
 
     #ig-okno {
