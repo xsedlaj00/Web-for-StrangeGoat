@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-19 14:04+0200\n"
+"POT-Creation-Date: 2026-11-28 13:36+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,6 +16,14 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
+
+#: app.py:67
+msgid "Staré"
+msgstr ""
+
+#: app.py:70
+msgid "Aktuální"
+msgstr ""
 
 #: templates/base.html:24
 msgid "Úvod"
@@ -37,40 +45,36 @@ msgstr ""
 msgid "Novinky"
 msgstr ""
 
-#: templates/galerie.html:3
-msgid "Zde fotky"
-msgstr ""
-
 #: templates/index.html:9
 msgid "Přijďte si nás poslechnout!"
 msgstr ""
 
-#: templates/index.html:16
-msgid "Zrovna není naplánovaný žádný koncert"
+#: templates/index.html:16 templates/koncerty.html:33
+msgid "Zrovna není naplánovaný žádný koncert."
 msgstr ""
 
-#: templates/index.html:17
+#: templates/index.html:17 templates/koncerty.html:34
 msgid "Pozvěte si nás. :)"
 msgstr ""
 
-#: templates/index.html:35
+#: templates/index.html:37
 msgid "Vítejte na oficiálním webu naší kapely!"
 msgstr ""
 
-#: templates/index.html:36
+#: templates/index.html:38
 msgid ""
 "Najdete zde odkazy na naše sociální sítě, plánované koncerty, galerii a "
 "audio."
 msgstr ""
 
-#: templates/index.html:38
+#: templates/index.html:40
 msgid "Bio"
 msgstr ""
 
-#: templates/index.html:40
+#: templates/index.html:46
 msgid ""
-"Jsme tvrďácká (občas i méně tvrďácká) Punk-rocková kapela složená z "
-"mladých respektovatelných gentlemanů. Hrajeme vlastní písničky a rádi si "
+"Jsme mladá grungeovo-punk-rocková kapela z Vysočiny. Hrajeme vlastní "
+"písničky s převážně anglickými texty a zaměřením na autenticitu. Rádi si "
 "u vás zahrajeme!"
 msgstr ""
 
@@ -78,11 +82,31 @@ msgstr ""
 msgid "VYSTOUPENÍ"
 msgstr ""
 
-#: templates/pisne.html:4
+#: templates/koncerty.html:9
+msgid "Zobrazit:"
+msgstr ""
+
+#: templates/koncerty.html:12
+msgid "Nadcházející"
+msgstr ""
+
+#: templates/koncerty.html:15
+msgid "Minulé"
+msgstr ""
+
+#: templates/koncerty.html:47 templates/koncerty.html:49
+msgid "Rozbalit všechny"
+msgstr ""
+
+#: templates/koncerty.html:48
+msgid "Sbalit všechny"
+msgstr ""
+
+#: templates/pisne.html:7
 msgid "Naše hudba"
 msgstr ""
 
-#: templates/pisne.html:9
+#: templates/pisne.html:19
 msgid "Váš prohlížeč nepodporuje přehrávač zvuku."
 msgstr ""
 

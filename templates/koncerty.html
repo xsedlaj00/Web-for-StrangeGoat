@@ -42,7 +42,10 @@
 
         {% if koncerty_do_html | length > 4 %} 
         <div class="concert-actions">
-            <button id="expand-all" onclick="toggleExpandAll()">
+            <button id="expand-all" 
+                    onclick="toggleExpandAll()"
+                    data-expand="{{_('Rozbalit všechny')}}"
+                    data-collapse="{{_('Sbalit všechny')}}">
                 {{_('Rozbalit všechny')}}
             </button>
         </div>
@@ -55,7 +58,11 @@
         }
         
         function toggleExpandAll() {
-            document.querySelector('.tour-list').classList.toggle('expanded');
+            const list = document.querySelector('.tour-list');
+            const btn = document.getElementById('expand-all');
+            
+            const isExpanded = list.classList.toggle('expanded');
+            btn.textContent = isExpanded ? btn.dataset.collapse : btn.dataset.expand;
         }
     </script>
 {% endblock %}

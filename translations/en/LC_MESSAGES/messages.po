@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-09-19 14:04+0200\n"
+"POT-Creation-Date: 2026-11-28 13:36+0100\n"
 "PO-Revision-Date: 2026-09-19 14:05+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -17,6 +17,14 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
+
+#: app.py:67
+msgid "Staré"
+msgstr "Old"
+
+#: app.py:70
+msgid "Aktuální"
+msgstr "Current"
 
 #: templates/base.html:24
 msgid "Úvod"
@@ -42,48 +50,69 @@ msgstr "News"
 msgid "Přijďte si nás poslechnout!"
 msgstr "Come listen to us"
 
-#: templates/index.html:16
+#: templates/index.html:16 templates/koncerty.html:33
 msgid "Zrovna není naplánovaný žádný koncert."
 msgstr "We do not have any concerts planned currently."
 
-#: templates/index.html:17
+#: templates/index.html:17 templates/koncerty.html:34
 msgid "Pozvěte si nás. :)"
 msgstr "Invite us somewhere. :)"
 
-#: templates/index.html:35
+#: templates/index.html:37
 msgid "Vítejte na oficiálním webu naší kapely!"
 msgstr "Welcome to our Oficial Website"
 
-#: templates/index.html:36
+#: templates/index.html:38
 msgid ""
 "Najdete zde odkazy na naše sociální sítě, plánované koncerty, galerii a "
 "audio."
 msgstr ""
-"Here you will find links to our social media, upcoming concerts, gallery, and "
-"audio."
+"Here you will find links to our social media, upcoming concerts, gallery,"
+" and audio."
 
-#: templates/index.html:38
+#: templates/index.html:40
 msgid "Bio"
 msgstr "BIO"
 
-#: templates/index.html:40
+#: templates/index.html:46
 msgid ""
-"Jsme mladá grungeovo-punk-rocková kapela z Vysočiny. "
-"Hrajeme vlastní písničky s převážně anglickými texty a zaměřením na autenticitu. "
-"Rádi si u vás zahrajeme!"
+"Jsme mladá grungeovo-punk-rocková kapela z Vysočiny. Hrajeme vlastní "
+"písničky s převážně anglickými texty a zaměřením na autenticitu. Rádi si "
+"u vás zahrajeme!"
 msgstr ""
-"We're a a young grunge-punk-rock band from Vysočina region. "
-"We play our own music with mostly english lyrics aimed on authenticity. "
-"We are eager to play for you!"
+"We're a a young grunge-punk-rock band from Vysočina region. We play our "
+"own music with mostly english lyrics aimed on authenticity. We are eager "
+"to play for you!"
 
 #: templates/koncerty.html:6
 msgid "VYSTOUPENÍ"
 msgstr "Tour"
 
-#: templates/pisne.html:4
+#: templates/koncerty.html:9
+msgid "Zobrazit:"
+msgstr "Display:"
+
+#: templates/koncerty.html:12
+msgid "Nadcházející"
+msgstr "Upcoming"
+
+#: templates/koncerty.html:15
+msgid "Minulé"
+msgstr "Past"
+
+#: templates/koncerty.html:47 templates/koncerty.html:49
+msgid "Rozbalit všechny"
+msgstr "Show all"
+
+#: templates/koncerty.html:48
+msgid "Sbalit všechny"
+msgstr "Hide"
+
+#: templates/pisne.html:7
 msgid "Naše hudba"
 msgstr "Our music"
 
-#: templates/pisne.html:9
+#: templates/pisne.html:19
 msgid "Váš prohlížeč nepodporuje přehrávač zvuku."
 msgstr "Your browser does not support audio playback"
+
