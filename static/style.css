@@ -171,7 +171,7 @@ body.stranka-koncerty {
     background-color: #0b5075c0; 
     transition: left 0.3s ease; 
     padding-top: 6rem; /* 60px */
-    z-index: 6;
+    z-index: 10;
 }
 
 #bocni-menu a {
@@ -207,7 +207,7 @@ body.stranka-koncerty {
     border: none;
     padding: 1.5rem; /* 15px */
     position: fixed;
-    z-index: 7; 
+    z-index: 11; 
 }
 
 #menu-tlacitko::before {
@@ -435,7 +435,7 @@ body.stranka-koncerty {
 
 #hlavni-zapati {
     position: relative; 
-    z-index: 100;       
+    z-index: 9;       
     display: flex;
     justify-content: center; 
     align-items: center;
@@ -668,7 +668,7 @@ body.stranka-koncerty {
         background-position: 0;
     }
 
-.Koza {
+    .Koza {
         left: 50%;
         transform: translateX(-50%);
         max-width: 90vw;
