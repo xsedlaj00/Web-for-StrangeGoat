@@ -549,6 +549,27 @@ body.stranka-koncerty {
     padding: 1rem;
 }
 
+#noviny {
+    max-width: 93.75rem;
+    margin: 0 auto;
+}
+
+.news_place {
+    width: 80%;
+    height: auto;
+}
+
+.single_new, .saying {
+    font-size: 1.2em;
+}
+
+.concert_hidden {
+    display: none;
+}
+.tour-list.expanded .concert_hidden{
+    display: grid;
+}
+
 /* Media Queries */
 @media (max-width: 768px) {
     .song-grid {
@@ -717,5 +738,21 @@ body.stranka-koncerty {
     padding: 0.5rem 2rem; /* 24px a 32px */
     text-align: center; 
     border-radius: 0.4rem; /* 4px */
-}
+    }
+
+    #noviny {
+        max-width: 90rem;
+        margin: 0 auto;
+        height: auto;
+    }
+
+    .news_place {
+        width: 80%;
+        height: auto;
+    }
+
+    .single_new, .saying {
+        font-size: 0.9em;
+    }
+
 }

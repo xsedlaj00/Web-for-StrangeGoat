@@ -6,8 +6,8 @@
             <h2>{{_('VYSTOUPENÍ')}}</h2>
             
             <div class="concert-switch">
-                <label for="filter-koncerty">{{_('Zobrazit:')}} </label>
-                <select id="filter-koncerty" onchange="updateConcerts(this.value)">
+                <label for="filter_koncerty">{{_('Zobrazit:')}} </label>
+                <select id="filter_koncerty" onchange="updateConcerts(this.value)">
                     <option value="current" {% if request.args.get('filter') != 'old' %}selected{% endif %}>
                         {{_('Aktuální')}}
                     </option>
@@ -21,8 +21,8 @@
         <ul class="tour-list">
             {% for koncert in koncerty_do_html %}
                 {% if koncert is not none %}
-                                    
-                    <li class="tour-item" id="concert-{{ loop.index }}">
+                <!-- To show only 4 first concerts before the button press-->
+                    <li class="tour-item {% if loop.index > 4  %} concert_hidden {%endif%}"  id="concert-{{ loop.index }}">
                         <div class="tour-date">{{ koncert.datum }}</div>
                         <div class="tour-venue">{{ koncert.misto }}</div>
                         
@@ -37,7 +37,10 @@
             {% endfor %}
         </ul>
         
-        {% if koncerty_do_html %} 
+
+
+
+        {% if koncerty_do_html | length > 4 %} 
         <div class="concert-actions">
             <button id="expand-all" onclick="toggleExpandAll()">
                 {{_('Rozbalit všechny')}}
@@ -52,10 +55,7 @@
         }
         
         function toggleExpandAll() {
-            const items = document.querySelectorAll('.tour-item');
-            items.forEach(item => {
-                item.classList.toggle('expanded');
-            });
+            document.querySelector('.tour-list').classList.toggle('expanded');
         }
     </script>
 {% endblock %}
