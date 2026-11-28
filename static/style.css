@@ -669,10 +669,23 @@ body.stranka-koncerty {
     }
 
     .Koza {
-        left: 50%;
-        transform: translateX(-50%);
-        max-width: 90vw;
+        position: absolute;
+        top: -5rem;
+        left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        transform: none;
+        z-index: -1;
+        opacity: 0.25;
+        pointer-events: none;
+    }
+
+    .Koza img {
+        width: 120vw;       /* natvrdo šířka kozy vůči displeji (uprav podle oka, např. 100vw–140vw) */
+        max-width: none;    /* zruší případné omezení šířky */
         height: auto;
+        flex-shrink: 0;     /* zakáže flexboxu obrázek zmenšit na 100 % */
     }
 
     #ig-okno {
