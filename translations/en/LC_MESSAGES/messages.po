@@ -60,7 +60,7 @@ msgstr "Invite us somewhere. :)"
 
 #: templates/index.html:37
 msgid "Vítejte na oficiálním webu naší kapely!"
-msgstr "Welcome to our Oficial Website"
+msgstr "Welcome to our Official Website"
 
 #: templates/index.html:38
 msgid ""

@@ -127,6 +127,10 @@ def spravce():
         # Zobrazení přihlašovacího formuláře (stránka, kterou už máš hotovou)
         return render_template('spravce.html')
 
+@app.route('/bonus' )
+def bonus():
+    return render_template('tajne_doupe.html')
+
 
 
 if __name__ == '__main__':

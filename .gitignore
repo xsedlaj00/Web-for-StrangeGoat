@@ -4,3 +4,4 @@ __pycache__/
 .key
 ssh-key-2026-09-03.key.pub
 .aider*
+.venv

@@ -17,7 +17,7 @@
 
     <button id="menu-tlacitko" onclick="prepniMenu()">☰ MENU</button>
     <nav id="bocni-menu">
-        <img src="/static/goat.png" alt="koza">
+        <img src="/static/goat.png" alt="koza" onclick="Bonus()">
         <ul>
             <!-- Všimni si, kam odkazy směřují (href). To jsou naše budoucí URL adresy. -->
             <li><a href="/">{{_('Úvod')}}</a></li>
@@ -99,6 +99,11 @@
         function Prihlas() {
 
             window.location.href = "/spravce"; // Tohle se stane až za chvíli
+        }
+
+        function Bonus()
+        {
+            window.location.href = "/bonus";
         }
 
         window.addEventListener("scroll", function() {
