@@ -10,16 +10,63 @@ load_dotenv()
 
 # Takhle si pak heslo vytáhneš, když ho budeš potřebovat porovnat
 skutecne_heslo = os.getenv("ADMIN_HESLO")
+bonus_heslo = os.getenv("FUN")
 
 app = Flask(__name__)
 app.secret_key = os.getenv("SECRET_KEY")# (nebo si to časem dej taky do .env)
-app.config['PERMANENT_SESSION_LIFETIME'] =datetime.timedelta(minutes=30)
+app.config['PERMANENT_SESSION_LIFETIME'] =datetime.timedelta(days=730)
+
 
 def lang():
     return session.get('jazyk', 'cs')
     
 babel = Babel(app, locale_selector=lang)
 
+if os.path.exists('statistiky.json'):
+    with open('statistiky.json', 'r', encoding='utf-8') as f:
+        stats = json.load(f)
+else:
+    stats = {}
+
+
+@app.before_request
+def statistika_navstev():
+    if request.path.startswith('/static') or request.path.startswith('/spravce') or request.path.startswith('/set_lang') or request.path == '/favicon.ico':
+        return
+    
+    ua = request.headers.get('User-Agent', '').lower()
+    botici='bot', 'crawl', 'spider', 'slurp', 'curl', 'python'
+    if any(slovo in ua for slovo in botici) or ua == '':
+        return 
+    
+    ted = datetime.datetime.now(datetime.timezone.utc) 
+    ted_ts = ted.timestamp()
+    novy_den= session.get('navsteva_do', 0) < ted_ts 
+    novy_rok= session.get('unikatni_do', 0) < ted_ts
+
+
+    if  novy_den or novy_rok:
+        rok = str(ted.year)       # např. "2026"
+        mesic = str(ted.month)   # např. "12"
+
+        # Zajistí, že existuje rok i podslovník 'mesice':
+        stats.setdefault(rok, {'unikatni_navstevy_za_rok': 0, 'navstevnost_mesice_neunikatni': {}})
+        stats[rok]['navstevnost_mesice_neunikatni'].setdefault(mesic, 0)
+
+        if novy_den:
+            stats[rok]['navstevnost_mesice_neunikatni'][mesic] += 1
+
+        if novy_rok:
+            stats[rok]['unikatni_navstevy_za_rok'] += 1
+        
+
+
+        session['navsteva_do'] =  (ted + datetime.timedelta(hours=24)).timestamp()
+        session['unikatni_do'] = (ted + datetime.timedelta(days=365)).timestamp()
+        session.permanent=True
+
+        with open('statistiky.json', 'w', encoding='utf-8') as f:
+            json.dump(stats, f, ensure_ascii=False, indent=4)
 
 
 @app.route('/set_lang/<jazyk>')
@@ -119,17 +166,35 @@ def spravce():
         zadane_heslo = request.form.get('heslo')
         if zadane_heslo == skutecne_heslo :
             session.permanent = True  # Tímto zapneš ten 30minutový odpočet!
-            session['prihlasen'] = True
-    if session.get('prihlasen') == True:
+            session['spravce_do']=(datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(minutes=30)).timestamp()
+
+    aktualni_cas = datetime.datetime.now(datetime.timezone.utc).timestamp()
+    vyprsi = session.get('spravce_do')
+    
+    if vyprsi is not None and vyprsi > aktualni_cas :
         # TADY BUDE ADMINISTRACE - uživatel má vstupenku
         return render_template('admin_dashboard.html') 
     else:
+        session.pop('spravce_do', None)
         # Zobrazení přihlašovacího formuláře (stránka, kterou už máš hotovou)
-        return render_template('spravce.html')
+        return render_template('login_page.html')
 
-@app.route('/bonus' )
+@app.route('/bonus',methods=['GET','POST'] )
 def bonus():
-    return render_template('tajne_doupe.html')
+    if request.method == 'POST':
+            zadane_heslo = request.form.get('heslo')
+            if zadane_heslo == bonus_heslo :
+                session.permanent = True  # Tímto zapneš ten 30minutový odpočet!
+                session['bonus_do']=(datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=360)).timestamp()
+
+    aktualni_cas = datetime.datetime.now(datetime.timezone.utc).timestamp()
+    vyprsi = session.get('bonus_do')
+    if vyprsi is not None and vyprsi > aktualni_cas :
+        # TADY BUDE ADMINISTRACE - uživatel má vstupenku
+        return render_template('tajne_doupe.html') 
+    else:
+        session.pop('bonus_do', None)
+        return render_template('login_page.html')
 
 
 

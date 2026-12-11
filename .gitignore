@@ -5,3 +5,4 @@ __pycache__/
 ssh-key-2026-09-03.key.pub
 .aider*
 .venv
+statistiky.json
