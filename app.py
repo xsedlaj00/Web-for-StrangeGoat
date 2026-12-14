@@ -29,23 +29,25 @@ else:
     stats = {}
 
 
-@app.before_request
-def statistika_navstev():
+@app.after_request
+def statistika_navstev(response):
+    if response.status_code != 200:
+        return response
+
     if request.path.startswith('/static') or request.path.startswith('/spravce') or request.path.startswith('/set_lang') or request.path == '/favicon.ico':
-        return
-    
+        return response
+
     ua = request.headers.get('User-Agent', '').lower()
-    botici='bot', 'crawl', 'spider', 'slurp', 'curl', 'python'
+    botici = ('bot', 'crawl', 'spider', 'slurp', 'curl', 'python')
     if any(slovo in ua for slovo in botici) or ua == '':
-        return 
-    
-    ted = datetime.datetime.now(datetime.timezone.utc) 
+        return response
+
+    ted = datetime.datetime.now(datetime.timezone.utc)
     ted_ts = ted.timestamp()
-    novy_den= session.get('navsteva_do', 0) < ted_ts 
-    novy_rok= session.get('unikatni_do', 0) < ted_ts
+    novy_den = session.get('navsteva_do', 0) < ted_ts
+    novy_rok = session.get('unikatni_do', 0) < ted_ts
 
-
-    if  novy_den or novy_rok:
+    if novy_den or novy_rok:
         rok = str(ted.year)       # např. "2026"
         mesic = str(ted.month)   # např. "12"
 
@@ -58,15 +60,15 @@ def statistika_navstev():
 
         if novy_rok:
             stats[rok]['unikatni_navstevy_za_rok'] += 1
-        
 
-
-        session['navsteva_do'] =  (ted + datetime.timedelta(hours=24)).timestamp()
+        session['navsteva_do'] = (ted + datetime.timedelta(hours=24)).timestamp()
         session['unikatni_do'] = (ted + datetime.timedelta(days=365)).timestamp()
-        session.permanent=True
+        session.permanent = True
 
         with open('statistiky.json', 'w', encoding='utf-8') as f:
             json.dump(stats, f, ensure_ascii=False, indent=4)
+
+    return response
 
 
 @app.route('/set_lang/<jazyk>')
