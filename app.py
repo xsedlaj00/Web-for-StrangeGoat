@@ -4,6 +4,7 @@ import datetime
 import json
 import os
 from dotenv import load_dotenv
+import hashlib
 
 # Tohle řekne Pythonu: "Najdi soubor .env a načti z něj všechna tajná data"
 load_dotenv() 
@@ -31,15 +32,41 @@ def statistika_navstev(response):
     if request.path.startswith('/static') or request.path.startswith('/spravce') or request.path.startswith('/set_lang') or request.path == '/favicon.ico':
         return response
 
-    ua = request.headers.get('User-Agent', '').lower()
-    botici = ('bot', 'crawl', 'spider', 'slurp', 'curl', 'python')
-    if any(slovo in ua for slovo in botici) or ua == '':
+    # Nepočítat tebe, když jsi přihlášený jako správce
+    if session.get('spravce_do', 0) > datetime.datetime.now(datetime.timezone.utc).timestamp():
         return response
 
+    ua = request.headers.get('User-Agent', '').lower()
+    accept = request.headers.get('Accept', '').lower()
+    botici = ('bot', 'crawl', 'spider', 'slurp', 'curl', 'python', 'wget', 'headless', 'go-http', 'java')
+    if not ua or any(slovo in ua for slovo in botici) or 'text/html' not in accept:
+        return response
+
+    ip = request.headers.get('X-Real-IP') or request.remote_addr or 'unknown'
     ted = datetime.datetime.now(datetime.timezone.utc)
-    ted_ts = ted.timestamp()
-    novy_den = session.get('navsteva_do', 0) < ted_ts
-    novy_rok = session.get('unikatni_do', 0) < ted_ts
+    rok = str(ted.year)
+    mesic = str(ted.month)
+    dnes_str = ted.strftime('%Y-%m-%d')
+    sul = str(app.secret_key or 'salt')
+
+    denni_hash = hashlib.sha256(f"{sul}:{ip}:{ua}:{dnes_str}".encode('utf-8')).hexdigest()
+    rocni_hash = hashlib.sha256(f"{sul}:{ip}:{ua}:{rok}".encode('utf-8')).hexdigest()
+
+    if os.path.exists('hashe.json'):
+        with open('hashe.json', 'r', encoding='utf-8') as f:
+            hashe = json.load(f)
+    else:
+        hashe = {'den': dnes_str, 'denni': [], 'rok': rok, 'rocni': []}
+
+    if hashe.get('den') != dnes_str:
+        hashe['den'] = dnes_str
+        hashe['denni'] = []
+    if hashe.get('rok') != rok:
+        hashe['rok'] = rok
+        hashe['rocni'] = []
+
+    novy_den = denni_hash not in hashe['denni']
+    novy_rok = rocni_hash not in hashe['rocni']
 
     if novy_den or novy_rok:
         if os.path.exists('statistiky.json'):
@@ -48,25 +75,21 @@ def statistika_navstev(response):
         else:
             stats = {}
 
-        rok = str(ted.year)       # např. "2026"
-        mesic = str(ted.month)   # např. "12"
-
-        # Zajistí, že existuje rok i podslovník 'mesice':
         stats.setdefault(rok, {'unikatni_navstevy_za_rok': 0, 'navstevnost_mesice_neunikatni': {}})
         stats[rok]['navstevnost_mesice_neunikatni'].setdefault(mesic, 0)
 
         if novy_den:
             stats[rok]['navstevnost_mesice_neunikatni'][mesic] += 1
+            hashe['denni'].append(denni_hash)
 
         if novy_rok:
             stats[rok]['unikatni_navstevy_za_rok'] += 1
-
-        session['navsteva_do'] = (ted + datetime.timedelta(hours=24)).timestamp()
-        session['unikatni_do'] = (ted + datetime.timedelta(days=365)).timestamp()
-        session.permanent = True
+            hashe['rocni'].append(rocni_hash)
 
         with open('statistiky.json', 'w', encoding='utf-8') as f:
             json.dump(stats, f, ensure_ascii=False, indent=4)
+        with open('hashe.json', 'w', encoding='utf-8') as f:
+            json.dump(hashe, f)
 
     return response
 
