@@ -5,6 +5,7 @@ import json
 import os
 from dotenv import load_dotenv
 import hashlib
+import ipaddress
 
 # Tohle řekne Pythonu: "Najdi soubor .env a načti z něj všechna tajná data"
 load_dotenv() 
@@ -42,15 +43,25 @@ def statistika_navstev(response):
     if not ua or any(slovo in ua for slovo in botici) or 'text/html' not in accept:
         return response
 
-    ip = request.headers.get('X-Real-IP') or request.remote_addr or 'unknown'
+    # fixes the same bots or somethink
+    raw_ip = request.headers.get('X-Real-IP') or request.remote_addr or 'unknown'
+    try:
+        ip_obj = ipaddress.ip_address(raw_ip)
+        if ip_obj.version == 4:
+            ip_skupina = str(ipaddress.ip_network(f"{raw_ip}/24", strict=False))
+        else:
+            ip_skupina = str(ipaddress.ip_network(f"{raw_ip}/48", strict=False))
+    except ValueError:
+        ip_skupina = raw_ip
+
     ted = datetime.datetime.now(datetime.timezone.utc)
     rok = str(ted.year)
     mesic = str(ted.month)
     dnes_str = ted.strftime('%Y-%m-%d')
     sul = str(app.secret_key or 'salt')
 
-    denni_hash = hashlib.sha256(f"{sul}:{ip}:{ua}:{dnes_str}".encode('utf-8')).hexdigest()
-    rocni_hash = hashlib.sha256(f"{sul}:{ip}:{ua}:{rok}".encode('utf-8')).hexdigest()
+    denni_hash = hashlib.sha256(f"{sul}:{ip_skupina}:{ua}:{dnes_str}".encode('utf-8')).hexdigest()
+    rocni_hash = hashlib.sha256(f"{sul}:{ip_skupina}:{ua}:{rok}".encode('utf-8')).hexdigest()
 
     if os.path.exists('hashe.json'):
         with open('hashe.json', 'r', encoding='utf-8') as f:
