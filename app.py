@@ -22,12 +22,6 @@ def lang():
     
 babel = Babel(app, locale_selector=lang)
 
-if os.path.exists('statistiky.json'):
-    with open('statistiky.json', 'r', encoding='utf-8') as f:
-        stats = json.load(f)
-else:
-    stats = {}
-
 
 @app.after_request
 def statistika_navstev(response):
@@ -48,6 +42,12 @@ def statistika_navstev(response):
     novy_rok = session.get('unikatni_do', 0) < ted_ts
 
     if novy_den or novy_rok:
+        if os.path.exists('statistiky.json'):
+            with open('statistiky.json', 'r', encoding='utf-8') as f:
+                stats = json.load(f)
+        else:
+            stats = {}
+
         rok = str(ted.year)       # např. "2026"
         mesic = str(ted.month)   # např. "12"
 
