@@ -25,25 +25,18 @@ def lang():
 babel = Babel(app, locale_selector=lang)
 
 
-@app.after_request
-def statistika_navstev(response):
-    if response.status_code != 200:
-        return response
-
-    if request.path.startswith('/static') or request.path.startswith('/spravce') or request.path.startswith('/set_lang') or request.path == '/favicon.ico':
-        return response
-
-    # Nepočítat tebe, když jsi přihlášený jako správce
-    if session.get('spravce_do', 0) > datetime.datetime.now(datetime.timezone.utc).timestamp():
-        return response
+@app.route('/navsteva', methods=['POST'])
+def zaznamenat_navstevu():
+    # Nepočítat tebe (přihlášeného správce ani případný bonus)
+    now_ts = datetime.datetime.now(datetime.timezone.utc).timestamp()
+    if session.get('spravce_do', 0) > now_ts:
+        return '', 204
 
     ua = request.headers.get('User-Agent', '').lower()
-    accept = request.headers.get('Accept', '').lower()
     botici = ('bot', 'crawl', 'spider', 'slurp', 'curl', 'python', 'wget', 'headless', 'go-http', 'java')
-    if not ua or any(slovo in ua for slovo in botici) or 'text/html' not in accept:
-        return response
+    if not ua or any(slovo in ua for slovo in botici):
+        return '', 204
 
-    # fixes the same bots or somethink
     raw_ip = request.headers.get('X-Real-IP') or request.remote_addr or 'unknown'
     try:
         ip_obj = ipaddress.ip_address(raw_ip)
@@ -102,7 +95,7 @@ def statistika_navstev(response):
         with open('hashe.json', 'w', encoding='utf-8') as f:
             json.dump(hashe, f)
 
-    return response
+    return '', 204
 
 
 @app.route('/set_lang/<jazyk>')

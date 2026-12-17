@@ -195,5 +195,17 @@
             <p>&copy; 2026 Strange Goat. All rights reserved</p>
         </div>
     </footer>
+
+    {% if not request.path.startswith(('/spravce', '/bonus')) %}
+        <script>
+        if (!navigator.webdriver) {
+            if (navigator.sendBeacon) {
+            navigator.sendBeacon('/navsteva');
+            } else {
+            fetch('/navsteva', { method: 'POST', keepalive: true }).catch(() => {});
+            }
+        }
+        </script>
+    {% endif %}
 </body>
 </html>
